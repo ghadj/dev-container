@@ -1,40 +1,53 @@
 # Dev Container
 
-This project provides a Dockerized development environment.
+A lightweight Ubuntu Docker development environment with Zsh, Git, Vim, build tools and passwordless sudo.
 
-## Getting Started
+**Tool** · 2025 · Docker · Shell · MIT · Archived
 
-### Prerequisites
+## Overview
 
-* [Docker](https://docs.docker.com/get-docker/)
+A small, general-purpose development container: Ubuntu 22.04 with a non-root user, Zsh as the shell and common command-line tools. Your project folder and SSH keys are mounted in, so work happens inside the container while files stay on your machine.
 
-### Installation
+Superseded by [claude-code-devcontainer-template](https://github.com/ghadj/claude-code-devcontainer-template), which adds filesystem isolation and a default-deny network firewall.
 
-1.  **Build the Docker image:**
+## Getting started
 
-    To build with default user (`devuser`) and email (`dev@example.com`):
-    ```sh
-    ./build.sh
-    ```
-    To build with a custom user and email:
-    ```sh
-    ./build.sh "your_username" "your_email@example.com"
-    ```
+### Requirements
 
-2.  **Run the Docker container:**
+- [Docker](https://docs.docker.com/get-docker/)
 
-    To run with the default user (`devuser`):
-    ```sh
-    ./run.sh
-    ```
-    To run with a custom user (must match the username used during build):
-    ```sh
-    ./run.sh "your_username"
-    ```
+### Build
 
-## Files
+```bash
+./build.sh                                        # user devuser, email dev@example.com
+./build.sh "your_username" "your_email@example.com"
+```
 
-*   `Dockerfile`: The recipe for building the Docker image. It contains all the commands to assemble an image.
-*   `build.sh`: A convenience script for building the Docker image.
-*   `run.sh`: A convenience script for running the Docker container.
-*   `.dockerignore`: This file lists files and directories that should be excluded when building the Docker image. This helps to keep the image size small and reduces build time.
+The username and email set up the container user and its Git identity.
+
+### Run
+
+```bash
+./run.sh                    # user devuser
+./run.sh "your_username"    # must match the username used to build
+```
+
+`run.sh` mounts `./Project` (created if missing) at `~/Project` in the container, and your `~/.ssh` folder read-only.
+
+## Repository structure
+
+```
+Dockerfile                          the image: Ubuntu 22.04, user, tools
+build.sh                            builds the image with your user and email
+run.sh                              runs it with the project folder and SSH keys mounted
+.github/workflows/docker-image.yml  builds the image on every push
+.dockerignore                       files left out of the build
+```
+
+## Context
+
+Developed in 2025 as a personal project.
+
+## License
+
+[MIT](LICENSE) © 2025 Georgios Hadjiantonis
